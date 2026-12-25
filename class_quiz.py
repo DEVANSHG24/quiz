@@ -1,80 +1,74 @@
-class quiz_flow:
-    l=[]
-    
-    def __init__(self):
-        self.q_num=0
-        self.q_attempted=0
-        self.q_remaining=self.q_num
-        self.q_current=1
-        self.q_id=0
-        self.score=0
-        self.q_correct=0
-        self.q_incorrect=0
-        self.q_marked_for_review=[]
+class QuizFlow:
+    """The rules of one quiz attempt. It never prints, so any screen can use it."""
 
-    def set_responce(self,response):
-        self.l[self.q_current-1][1]=response
-        self.q_attempted+=1
+    MARKS_CORRECT = 2
+    MARKS_WRONG = -1  # negative marking
 
-    def mark_for_review(self):
-        self.l[self.q_current-1][3]=1
-        self.q_marked_for_review.append(self.q_marked_for_review)
-        print("This question has been marked for review.")
+    def __init__(self, questions):
+        self.questions = [{**q, "response": None, "marked": False, "seen": False} for q in questions]
+        self.q_num = len(self.questions)
+        self.q_current = 1  # 1-based, for display
 
-    def show_marked_for_review(self):
-        print(self.q_marked_for_review)
+    @property
+    def current(self):
+        return self.questions[self.q_current - 1]
 
-    def next_question(self):
-        if(self.q_current==self.q_num):
-            self.submit()
-        else:
-            self.q_current+=1
+    @property
+    def q_attempted(self):
+        return sum(1 for q in self.questions if q["response"] is not None)
 
-    def previous_question(self):
-        if(self.q_current==1):
-            print("There are no questions before this.")
-            return
-        self.q_current-=1
+    @property
+    def q_remaining(self):
+        return self.q_num - self.q_attempted
 
-    def move_to_question_num(self,num):
-        self.q_current=num
+    def set_response(self, response):
+        if response is not None and response not in self.current["options"]:
+            raise ValueError(f"{response!r} is not an option for this question.")
+        self.current["response"] = response
 
-    def is_attempted(self,que):
-        if(self.l[que][1]!=0):
+    def clear_all_responses(self):
+        for q in self.questions:
+            q["response"] = None
+
+    def set_marked(self, marked):
+        self.current["marked"] = marked
+
+    def marked_for_review(self):
+        return [i for i, q in enumerate(self.questions, start=1) if q["marked"]]
+
+    def move_to(self, num):
+        """Go to question num. Return False if there is no such question."""
+        if 1 <= num <= self.q_num:
+            self.current["seen"] = True  # the question we are leaving
+            self.q_current = num
             return True
-        else:
-            return False
+        return False
 
-    def get_num_attempted(self):
-        print(self.q_attempted)
+    @staticmethod
+    def status_of(q):
+        """For the question bar: answered, skipped (seen but left empty) or new."""
+        if q["response"] is not None:
+            return "answered"
+        return "skipped" if q["seen"] else "new"
 
-    def get_num_remaining(self):
-        self.q_remaining= self.q_num - self.q_attempted
+    @staticmethod
+    def result_of(q):
+        if q["response"] is None:
+            return "skipped"
+        return "correct" if q["response"] == q["answer"] else "wrong"
 
-    def clear_response(self):
-        self.l[self.q_current-1][0]=0
-        self.q_attempted-=1
-
-    def clear_all_response(self):
-        for i in range(self.q_num):
-            self.l[i][1]=0
-        self.q_attempted=0
-    
-    def unmark_for_review(self):
-        self.l[self.q_current-1][3]=0
-        print("The question has been marked for review.")
-
-    def submit(self):
-        for i in range(self.q_num):
-            if(self.l[i][1]==0):
-                pass
-            elif(self.l[i][1]==self.l[i][2]):
-                self.score+=2
-                self.q_correct+=1
-            else:
-                self.score-=1
-                self.q_incorrect+=1
-        print("The quiz has been submitted.\nNumber of questions attempted: " ,self.q_attempted, "\nNumber of questions answered correctly: ", self.q_correct, "\nNumber of questions answered incorrectly:", self.q_incorrect)
-        print("Total Score: ", self.score, " out of ",(2*self.q_num))
-        exit()
-    
+    def score(self):
+        results = [self.result_of(q) for q in self.questions]
+        correct = results.count("correct")
+        wrong = results.count("wrong")
+        score = correct * self.MARKS_CORRECT + wrong * self.MARKS_WRONG
+        max_score = self.q_num * self.MARKS_CORRECT
+        return {
+            "questions": self.q_num,
+            "correct": correct,
+            "wrong": wrong,
+            "skipped": results.count("skipped"),
+            "score": score,
+            "max_score": max_score,
+            "percent": round(100 * score / max_score, 1),
+        }

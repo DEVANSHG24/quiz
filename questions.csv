@@ -1,0 +1,21 @@
+id,category,question,options,answer
+1,General,A slug's blood is green.,True|False,True
+2,General,The loudest animal is the African Elephant.,True|False,False
+3,General,Approximately one quarter of human bones are in the feet.,True|False,True
+4,General,The total surface area of a human's lungs is the size of a football pitch.,True|False,False
+5,General,"In West Virginia, USA, if you accidentally hit an animal with your car, you are free to take it home to eat.",True|False,True
+6,General,"In London, UK, if you happen to die in the House of Parliament, you are entitled to a state funeral.",True|False,False
+7,General,It is illegal to pee in the Ocean in Portugal.,True|False,True
+8,General,You can lead a cow down stairs but not up stairs.,True|False,False
+9,General,Google was originally called 'Backrub'.,True|False,True
+10,General,Buzz Aldrin's mother's maiden name was 'Moon'.,True|False,True
+11,General,No piece of square dry paper can be folded in half more than 7 times.,True|False,False
+12,General,A few ounces of chocolate can kill a small dog.,True|False,True
+13,Data,Which SQL clause filters groups after GROUP BY?,WHERE|HAVING|ORDER BY|LIMIT,HAVING
+14,Data,"Which SQL join keeps every row of the left table, but drops right-table rows that have no match?",INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL OUTER JOIN,LEFT JOIN
+15,Data,Which of these is least affected by extreme values?,Mean|Median|Range|Standard deviation,Median
+16,Data,Which pandas method shows the first five rows by default?,first()|head()|top()|start(),head()
+17,Data,Which chart is usually best for showing a trend over time?,Pie chart|Line chart|Histogram|Scatter plot,Line chart
+18,Data,Which Python type stores only unique values?,list|tuple|set|str,set
+19,Data,"In an A/B test with a 5% significance level, what does a p-value of 0.01 lead you to do?",Accept the null hypothesis|Reject the null hypothesis|Stop collecting data|Double the sample,Reject the null hypothesis
+20,Data,What does KPI stand for?,Key Performance Indicator|Known Process Input|Key Product Index|Keep Performance Increasing,Key Performance Indicator

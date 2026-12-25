@@ -1,0 +1,4 @@
+attempts.csv
+responses.csv
+__pycache__/
+.pytest_cache/
